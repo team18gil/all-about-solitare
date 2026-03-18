@@ -1,0 +1,315 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #1a5c2a;
+  --bg-dark: #0f3d1a;
+  --panel-bg: #1a1a2e;
+  --card-w: 72px;
+  --card-h: 100px;
+  --suit-red: #d32f2f;
+  --suit-black: #212121;
+  --card-bg: #fff;
+  --card-back: #1565c0;
+  --card-border: #999;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  background: #111;
+  color: #fff;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ── Layout ────────────────────────────────────── */
+
+.app {
+  height: 100%;
+  display: flex;
+}
+
+.center-col {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  padding: 12px 16px;
+  gap: 8px;
+  background: var(--bg);
+}
+
+.game-area {
+  flex-shrink: 0;
+}
+
+.sidebar {
+  width: 380px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel-bg);
+  border-left: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-scroll {
+  flex: 1 1 55%;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.sidebar-graph {
+  flex: 1 1 45%;
+  min-height: 180px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ── Move Bar ──────────────────────────────────── */
+
+.move-bar {
+  width: 100%;
+  max-width: 620px;
+}
+
+.move-bar-controls {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.ctrl-btn {
+  padding: 3px 14px;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 4px;
+  transition: background 0.1s;
+}
+
+.ctrl-btn:hover:not(:disabled) {
+  background: rgba(255,255,255,0.22);
+}
+
+.ctrl-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.move-bar-moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.move-chip {
+  padding: 3px 8px;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  background: rgba(255,255,255,0.08);
+  color: #e0e0e0;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 4px;
+  transition: background 0.1s;
+  white-space: nowrap;
+}
+
+.move-chip:hover {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+
+.no-moves {
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  padding: 3px 0;
+}
+
+/* ── Inspector sections ────────────────────────── */
+
+.inspector-section {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  color: #e0e0e0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.inspector-section h3 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 8px;
+}
+
+.state-zone {
+  margin-bottom: 6px;
+}
+
+.state-zone-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.card-tag {
+  display: inline-block;
+  padding: 1px 4px;
+  margin: 1px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.08);
+}
+
+.card-tag.red { color: #ef9a9a; }
+.card-tag.black { color: #e0e0e0; }
+.card-tag.face-down {
+  color: rgba(255,255,255,0.3);
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* ── Explorer ──────────────────────────────────── */
+
+.explorer-btn {
+  padding: 4px 12px;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  background: rgba(255,255,255,0.1);
+  color: #e0e0e0;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 4px;
+  transition: background 0.1s;
+}
+
+.explorer-btn:hover { background: rgba(255,255,255,0.18); }
+.explorer-btn:disabled { opacity: 0.4; cursor: default; }
+
+.explorer-btn.win {
+  background: rgba(76,175,80,0.2);
+  border-color: rgba(76,175,80,0.4);
+  color: #a5d6a7;
+}
+.explorer-btn.win:hover { background: rgba(76,175,80,0.35); }
+
+.explorer-stats { display: flex; flex-direction: column; gap: 3px; }
+.stat-row { display: flex; justify-content: space-between; padding: 2px 0; }
+.stat-label { font-size: 11px; color: rgba(255,255,255,0.4); }
+.stat-value { font-size: 11px; color: #e0e0e0; font-variant-numeric: tabular-nums; }
+
+.status-exploring { color: #ffd54f !important; }
+.status-complete { color: #81c784 !important; }
+.status-paused { color: #ffb74d !important; }
+.status-cancelled { color: #e57373 !important; }
+
+/* ── Timeline ──────────────────────────────────── */
+
+.timeline {
+  width: 100%;
+  max-width: 620px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.timeline-header h3 {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255,255,255,0.4);
+}
+
+.timeline-count {
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-strip {
+  display: flex;
+  overflow-x: auto;
+  gap: 0;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.15) transparent;
+}
+
+.timeline-strip::-webkit-scrollbar { height: 3px; }
+.timeline-strip::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+
+.timeline-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  padding: 2px 0;
+  min-width: 32px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.timeline-node:hover .timeline-dot { transform: scale(1.5); }
+
+.timeline-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  transition: transform 0.1s;
+  z-index: 1;
+}
+
+.timeline-connector {
+  position: absolute;
+  top: 5.5px;
+  right: 50%;
+  width: 100%;
+  height: 1px;
+  background: rgba(255,255,255,0.12);
+}
+
+.timeline-label {
+  font-size: 7px;
+  color: rgba(255,255,255,0.35);
+  margin-top: 2px;
+  white-space: nowrap;
+  max-width: 40px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.timeline-node.current .timeline-dot {
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255,255,255,0.6);
+}
+.timeline-node.current .timeline-label { color: #fff; font-weight: bold; }
+.timeline-node.past .timeline-dot { background: rgba(129,199,132,0.7); }
+.timeline-node.past .timeline-label { color: rgba(255,255,255,0.5); }
+.timeline-node.future .timeline-dot { background: rgba(255,255,255,0.12); }
+.timeline-node.future .timeline-label { color: rgba(255,255,255,0.2); }

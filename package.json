@@ -1,0 +1,22 @@
+{
+  "name": "all-about-solitare",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "comlink": "^4.4.2",
+    "solid-js": "^1.9.11",
+    "xxhash-wasm": "^1.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^8.0.0",
+    "vite-plugin-solid": "^2.11.11",
+    "vitest": "^4.1.0"
+  }
+}

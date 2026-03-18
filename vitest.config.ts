@@ -1,0 +1,14 @@
+import { defineConfig } from 'vitest/config';
+import { resolve } from 'path';
+
+export default defineConfig({
+  resolve: {
+    alias: {
+      '@engine': resolve(__dirname, 'src/engine'),
+      '@solver': resolve(__dirname, 'src/solver'),
+    },
+  },
+  test: {
+    include: ['src/**/*.test.ts'],
+  },
+});
